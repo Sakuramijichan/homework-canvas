@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="HomeworkCanvas.Pages.EditorPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:HomeworkCanvas.Controls"
+    NavigationCacheMode="Disabled">
+
+    <Grid>
+        <Grid x:Name="MainContent" Padding="30,18,30,24" RowSpacing="14">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Button x:Name="BackButton"
+                            Style="{StaticResource IconButtonStyle}"
+                            Click="BackButton_Click"
+                            ToolTipService.ToolTip="返回">
+                        <FontIcon Glyph="&#xE72B;" FontSize="16" />
+                    </Button>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="本周家庭作业"
+                                   Style="{StaticResource PageEyebrowStyle}"
+                                   CharacterSpacing="120" />
+                        <TextBlock Text="编辑作业"
+                                   FontSize="27"
+                                   FontWeight="Bold"
+                                   Margin="0,2,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal"
+                            Spacing="10"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <TextBlock x:Name="HeaderSummary"
+                               VerticalAlignment="Center"
+                               FontSize="12"
+                               Foreground="{StaticResource AppTextSecondaryBrush}"
+                               Margin="0,0,6,0" />
+                    <Button Content="设置"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Click="SettingsButton_Click" />
+                    <Button x:Name="ExportButton"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Click="ExportButton_Click">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE74E;" FontSize="15" />
+                            <TextBlock Text="导出 4K 图片" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="1" ColumnSpacing="20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="474" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0"
+                        Style="{StaticResource GlassCardStyle}"
+                        Padding="0">
+                    <TabView x:Name="EditorTabs"
+                             IsAddTabButtonVisible="False"
+                             TabWidthMode="Equal"
+                             Background="Transparent">
+                        <TabView.TabItems>
+                            <TabViewItem Header="作业内容" IsClosable="False">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="16,8,16,18">
+                                    <StackPanel Spacing="14">
+                                        <StackPanel Spacing="8">
+                                            <Grid>
+                                                <TextBlock Text="本周学科" Style="{StaticResource SectionHeaderStyle}" />
+                                                <TextBlock Text="点击切换分区"
+                                                           Style="{StaticResource HintTextStyle}"
+                                                           HorizontalAlignment="Right"
+                                                           VerticalAlignment="Center" />
+                                            </Grid>
+                                            <ItemsControl x:Name="SectionChips">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8" />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                            </ItemsControl>
+                                        </StackPanel>
+
+                                        <Border x:Name="SectionHeaderCard"
+                                                Background="#10FFFFFF"
+                                                BorderBrush="#1FFFFFFF"
+                                                BorderThickness="1"
+                                                CornerRadius="16"
+                                                Padding="14,12">
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel VerticalAlignment="Center">
+                                                    <TextBlock x:Name="CurrentSectionTitle"
+                                                               FontSize="17"
+                                                               FontWeight="SemiBold"
+                                                               TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock x:Name="CurrentSectionHint"
+                                                               Text="分区顺序决定图片中的编号"
+                                                               Style="{StaticResource HintTextStyle}"
+                                                               Margin="0,3,0,0" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                                                    <Button x:Name="MoveUpButton"
+                                                            Width="36" Height="36" Padding="0"
+                                                            CornerRadius="10"
+                                                            Background="Transparent"
+                                                            BorderThickness="0"
+                                                            Click="MoveUpButton_Click"
+                                                            ToolTipService.ToolTip="上移分区">
+                                                        <FontIcon Glyph="&#xE70E;" FontSize="13" />
+                                                    </Button>
+                                                    <Button x:Name="MoveDownButton"
+                                                            Width="36" Height="36" Padding="0"
+                                                            CornerRadius="10"
+                                                            Background="Transparent"
+                                                            BorderThickness="0"
+                                                            Click="MoveDownButton_Click"
+                                                            ToolTipService.ToolTip="下移分区">
+                                                        <FontIcon Glyph="&#xE70D;" FontSize="13" />
+                                                    </Button>
+                                                    <Button Content="管理"
+                                                            Style="{StaticResource GhostButtonStyle}"
+                                                            Click="ManageSubjects_Click" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+
+                                        <StackPanel x:Name="ItemsPanel" Spacing="9" />
+
+                                        <Button x:Name="AddItemButton"
+                                                Style="{StaticResource SecondaryButtonStyle}"
+                                                HorizontalAlignment="Stretch"
+                                                Click="AddItemButton_Click">
+                                            <StackPanel Orientation="Horizontal" Spacing="7">
+                                                <FontIcon Glyph="&#xE710;" FontSize="12" />
+                                                <TextBlock Text="添加一条作业" />
+                                            </StackPanel>
+                                        </Button>
+
+                                        <TextBlock Text="每条作业会成为一个独立色块，宽度随内容自动变化；编号会自动生成。"
+                                                   Style="{StaticResource HintTextStyle}" />
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </TabViewItem>
+
+                            <TabViewItem Header="配色与背景" IsClosable="False">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="16,8,16,18">
+                                    <StackPanel Spacing="20">
+                                        <StackPanel Spacing="8">
+                                            <TextBlock Text="生成字体" Style="{StaticResource SectionHeaderStyle}" />
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <ComboBox x:Name="FontCombo"
+                                                          DisplayMemberPath="DisplayName"
+                                                          HorizontalAlignment="Stretch"
+                                                          SelectionChanged="FontCombo_SelectionChanged" />
+                                                <Button Grid.Column="1"
+                                                        Content="导入字体"
+                                                        Style="{StaticResource SecondaryButtonStyle}"
+                                                        Click="ImportFontButton_Click" />
+                                            </Grid>
+                                            <TextBlock Text="字体只影响生成的图片，支持导入 TTF / OTF / TTC。"
+                                                       Style="{StaticResource HintTextStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Spacing="8">
+                                            <Grid>
+                                                <TextBlock Text="统一配色" Style="{StaticResource SectionHeaderStyle}" />
+                                                <Button Content="应用到全部"
+                                                        Style="{StaticResource GhostButtonStyle}"
+                                                        HorizontalAlignment="Right"
+                                                        Click="ApplyAllColors_Click" />
+                                            </Grid>
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <controls:ColorChoice x:Name="GlobalTitleColor"
+                                                                      LabelText="学科标题"
+                                                                      HorizontalAlignment="Stretch" />
+                                                <controls:ColorChoice x:Name="GlobalDetailColor"
+                                                                      Grid.Column="1"
+                                                                      LabelText="作业详情"
+                                                                      HorizontalAlignment="Stretch" />
+                                            </Grid>
+                                            <TextBlock Text="没有单独设置的分区会跟随这里的颜色。"
+                                                       Style="{StaticResource HintTextStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel x:Name="SectionColorPanel" Spacing="8">
+                                            <TextBlock x:Name="SectionColorHeader"
+                                                       Text="当前分区配色"
+                                                       Style="{StaticResource SectionHeaderStyle}" />
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <controls:ColorChoice x:Name="SectionTitleColor"
+                                                                      LabelText="标题色"
+                                                                      AllowInherit="True"
+                                                                      HorizontalAlignment="Stretch" />
+                                                <controls:ColorChoice x:Name="SectionDetailColor"
+                                                                      Grid.Column="1"
+                                                                      LabelText="详情色"
+                                                                      AllowInherit="True"
+                                                                      HorizontalAlignment="Stretch" />
+                                            </Grid>
+                                            <TextBlock Text="每条作业还可以在「作业内容」里单独换色。"
+                                                       Style="{StaticResource HintTextStyle}" />
+                                        </StackPanel>
+
+                                        <StackPanel Spacing="10">
+                                            <TextBlock Text="背景风格" Style="{StaticResource SectionHeaderStyle}" />
+                                            <ComboBox x:Name="ModeCombo"
+                                                      HorizontalAlignment="Stretch"
+                                                      SelectionChanged="ModeCombo_SelectionChanged">
+                                                <ComboBoxItem Content="纯色" />
+                                                <ComboBoxItem Content="渐变" />
+                                                <ComboBoxItem Content="玻璃" />
+                                                <ComboBoxItem Content="亚克力" />
+                                            </ComboBox>
+                                            <ItemsControl x:Name="PresetItems">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8" />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                            </ItemsControl>
+                                            <Grid ColumnSpacing="8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <controls:ColorChoice x:Name="BackgroundColor1"
+                                                                      LabelText="背景色 1"
+                                                                      HorizontalAlignment="Stretch" />
+                                                <controls:ColorChoice x:Name="BackgroundColor2"
+                                                                      Grid.Column="1"
+                                                                      LabelText="背景色 2"
+                                                                      HorizontalAlignment="Stretch" />
+                                            </Grid>
+                                        </StackPanel>
+
+                                        <StackPanel Spacing="8">
+                                            <ToggleSwitch x:Name="TwoPagesToggle"
+                                                          Header="内容较多时自动分两页"
+                                                          OnContent="开启后，超出单页容量会自动排为两页"
+                                                          OffContent="关闭后，会尽量缩小内容放入一页"
+                                                          Toggled="TwoPagesToggle_Toggled" />
+                                            <TextBlock Text="导出尺寸固定为 3840 × 2160，两页会同时导出。"
+                                                       Style="{StaticResource HintTextStyle}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </TabViewItem>
+
+                            <TabViewItem Header="附件" IsClosable="False">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="16,8,16,18">
+                                    <StackPanel Spacing="14">
+                                        <Border Background="#1022D3EE"
+                                                BorderBrush="#3022D3EE"
+                                                BorderThickness="1"
+                                                CornerRadius="14"
+                                                Padding="14,12">
+                                            <StackPanel Spacing="4">
+                                                <TextBlock Text="附件单独成页"
+                                                           FontSize="14"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{StaticResource AppAccentBrush}" />
+                                                <TextBlock Text="所有附件会按原图比例优化排布，单独生成一张 4K 图片，不混入主图。"
+                                                           Style="{StaticResource HintTextStyle}" />
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Grid>
+                                            <TextBlock x:Name="AttachmentCountText"
+                                                       Text="还没有附件"
+                                                       Style="{StaticResource HintTextStyle}"
+                                                       VerticalAlignment="Center" />
+                                            <Button x:Name="AddAttachmentButton"
+                                                    Content="添加图片"
+                                                    HorizontalAlignment="Right"
+                                                    Style="{StaticResource SecondaryButtonStyle}"
+                                                    Click="AddAttachmentButton_Click" />
+                                        </Grid>
+
+                                        <ItemsControl x:Name="AttachmentItems">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="8" />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                        </ItemsControl>
+
+                                        <ToggleSwitch x:Name="ExportAttachmentsToggle"
+                                                      Header="随主图导出附件页"
+                                                      Toggled="ExportAttachmentsToggle_Toggled" />
+
+                                        <TextBlock Text="支持 PNG、JPG、WEBP、BMP、GIF。附件顺序会影响排布，可用上下按钮调整。"
+                                                   Style="{StaticResource HintTextStyle}" />
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </TabViewItem>
+                        </TabView.TabItems>
+                    </TabView>
+                </Border>
+
+                <Grid Grid.Column="1" RowSpacing="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <TextBlock Text="实时预览" Style="{StaticResource SectionHeaderStyle}" />
+                            <Border Background="#14FFFFFF"
+                                    BorderBrush="#24FFFFFF"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Padding="8,3">
+                                <TextBlock Text="3840 × 2160"
+                                           FontSize="10.5"
+                                           Foreground="{StaticResource AppTextSecondaryBrush}" />
+                            </Border>
+                        </StackPanel>
+                        <StackPanel x:Name="PageNavPanel"
+                                    Orientation="Horizontal"
+                                    Spacing="4"
+                                    HorizontalAlignment="Right"
+                                    Visibility="Collapsed">
+                            <Button x:Name="PrevPageButton"
+                                    Width="34" Height="34" Padding="0"
+                                    CornerRadius="9"
+                                    Background="#14FFFFFF"
+                                    BorderThickness="0"
+                                    Click="PrevPageButton_Click">
+                                <FontIcon Glyph="&#xE76B;" FontSize="11" />
+                            </Button>
+                            <TextBlock x:Name="PageIndicator"
+                                       Text="1 / 1"
+                                       FontSize="12"
+                                       VerticalAlignment="Center"
+                                       Foreground="{StaticResource AppTextSecondaryBrush}" />
+                            <Button x:Name="NextPageButton"
+                                    Width="34" Height="34" Padding="0"
+                                    CornerRadius="9"
+                                    Background="#14FFFFFF"
+                                    BorderThickness="0"
+                                    Click="NextPageButton_Click">
+                                <FontIcon Glyph="&#xE76C;" FontSize="11" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <Border Grid.Row="1"
+                            Background="#080C12"
+                            BorderBrush="#1EFFFFFF"
+                            BorderThickness="1"
+                            CornerRadius="22"
+                            Padding="12">
+                        <Grid>
+                            <Viewbox Stretch="Uniform" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                                <Border Width="1600" Height="900" Background="#101820">
+                                    <Image x:Name="PreviewImage" Stretch="Fill" />
+                                </Border>
+                            </Viewbox>
+                            <StackPanel x:Name="PreviewEmpty"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Spacing="8">
+                                <FontIcon Glyph="&#xE7C3;" FontSize="28"
+                                          Foreground="{StaticResource AppTextMutedBrush}" />
+                                <TextBlock Text="添加作业内容后显示预览"
+                                           Style="{StaticResource HintTextStyle}"
+                                           HorizontalAlignment="Center" />
+                            </StackPanel>
+                            <ProgressRing x:Name="PreviewProgress"
+                                          Width="38" Height="38"
+                                          IsActive="False"
+                                          Foreground="{StaticResource AppAccentBrush}" />
+                        </Grid>
+                    </Border>
+
+                    <StackPanel Grid.Row="2" Spacing="7">
+                        <InfoBar x:Name="LayoutInfo"
+                                 Severity="Warning"
+                                 IsOpen="False"
+                                 IsClosable="False" />
+                        <Grid>
+                            <TextBlock Text="预览为缩放效果，导出为 3840 × 2160 PNG。"
+                                       Style="{StaticResource HintTextStyle}" />
+                            <TextBlock x:Name="PreviewPageText"
+                                       HorizontalAlignment="Right"
+                                       Style="{StaticResource HintTextStyle}" />
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <Grid x:Name="BusyOverlay"
+              Background="#B3060A0F"
+              Visibility="Collapsed">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="14">
+                <ProgressRing Width="52" Height="52"
+                              IsActive="True"
+                              Foreground="{StaticResource AppAccentBrush}" />
+                <TextBlock x:Name="BusyText"
+                           Text="正在生成 4K 图片…"
+                           FontSize="14"
+                           HorizontalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>
