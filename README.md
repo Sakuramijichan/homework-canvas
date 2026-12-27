@@ -10,6 +10,7 @@
 自动编号、自动排版，一键生成 **3840 × 2160（4K）** 的作业海报。
 
 [![Release](https://img.shields.io/badge/release-v1.2.0-22d3ee?style=flat-square)](https://github.com/Sakuramijichan/homework-canvas/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/Windows-10%201809%2B-0078D6?style=flat-square&logo=windows&logoColor=white)](#-系统要求)
 [![.NET](https://img.shields.io/badge/.NET-8%20%2F%2010-512BD4?style=flat-square&logo=dotnet&logoColor=white)](#-技术栈)
 [![WinUI 3](https://img.shields.io/badge/WinUI-3-1c7ed6?style=flat-square)](#-技术栈)
@@ -228,6 +229,7 @@ homework-canvas/
 │  └─ icon.png
 ├─ README.md                       # 中文说明（本文件）
 ├─ README.en.md                    # English README
+├─ LICENSE                         # MIT 开源许可证
 └─ .gitignore
 ```
 
@@ -311,9 +313,10 @@ pwsh -ExecutionPolicy Bypass -File .\scripts\build-release.ps1
 
 > 特别说明：本项目纯使用 AI 开发，可能会出现各种问题；欢迎反馈，但请自行评估使用风险。
 
-### 许可证说明
+### 开源许可证
 
-本仓库**暂未指定开源许可证**，默认保留所有权利。如果你希望复用、修改或分发代码，
-请先通过 Issues 或联系作者获得许可；第三方依赖各自遵循其原始许可证。
+本项目采用 **MIT License** 开源。你可以在遵守许可证的前提下自由使用、复制、修改、合并、发布、分发、再许可和销售本软件，完整条款见 [LICENSE](LICENSE)。
+
+版权声明：Copyright (c) 2026 Sakuramijichan。第三方依赖各自遵循其原始许可证。
 
 如果这个工具对你有帮助，欢迎给仓库一个 Star，或把它分享给需要的人。

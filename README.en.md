@@ -9,6 +9,7 @@
 A Windows desktop app for teachers, parents, and students. Pick this week's subjects, type each assignment, and export a polished **3840 × 2160 (4K)** homework poster with automatic numbering and layout.
 
 [![Release](https://img.shields.io/badge/release-v1.2.0-22d3ee?style=flat-square)](https://github.com/Sakuramijichan/homework-canvas/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/Windows-10%201809%2B-0078D6?style=flat-square&logo=windows&logoColor=white)](#-requirements)
 [![.NET](https://img.shields.io/badge/.NET-8%20%2F%2010-512BD4?style=flat-square&logo=dotnet&logoColor=white)](#-tech-stack)
 [![Language](https://img.shields.io/badge/简体中文%20%2F%20English-switchable-34d399?style=flat-square)](#-chinese--english-switching)
@@ -201,6 +202,7 @@ homework-canvas/
 ├─ scripts/build-release.ps1       # publish app → zip payload → publish launcher
 ├─ docs/screenshots / docs/previews / docs/icon.png
 ├─ README.md (Chinese) · README.en.md (this file)
+├─ LICENSE
 └─ .gitignore
 ```
 
@@ -277,8 +279,10 @@ When adding UI text, add the Chinese literal to the `En` dictionary or use `Loca
 
 > This project was developed purely with AI and may contain various issues. Feedback is welcome; please evaluate the risks yourself.
 
-### License note
+### Open-source license
 
-This repository **does not currently include an open-source license**; all rights are reserved by default. If you want to reuse, modify, or redistribute the code, please contact the author through Issues first. Third-party dependencies remain under their own licenses.
+This project is released under the **MIT License**. You are free to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, subject to the conditions in [LICENSE](LICENSE).
+
+Copyright (c) 2026 Sakuramijichan. Third-party dependencies remain under their own licenses.
 
 If this tool helps you, consider giving the repository a Star or sharing it with someone who needs it.
