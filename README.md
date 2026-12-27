@@ -11,6 +11,7 @@
 
 [![Release](https://img.shields.io/badge/release-v1.2.0-22d3ee?style=flat-square)](https://github.com/Sakuramijichan/homework-canvas/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+![Free software](https://img.shields.io/badge/Free%20software-免费使用-22c55e?style=flat-square)
 [![Platform](https://img.shields.io/badge/Windows-10%201809%2B-0078D6?style=flat-square&logo=windows&logoColor=white)](#-系统要求)
 [![.NET](https://img.shields.io/badge/.NET-8%20%2F%2010-512BD4?style=flat-square&logo=dotnet&logoColor=white)](#-技术栈)
 [![WinUI 3](https://img.shields.io/badge/WinUI-3-1c7ed6?style=flat-square)](#-技术栈)
@@ -29,6 +30,9 @@
 > **DeepSeek Harness** 完成；没有人工编写或修改代码。AI 生成内容可能存在缺陷，
 > 使用前请自行核对，详见 [AI 声明与已知限制](#-ai-声明与已知限制)。
 
+> [!NOTE]
+> **作业画板是一款免费开源软件。** 所有功能均可免费使用，无付费墙、无内购、无广告，也没有付费授权或订阅；官方版本始终免费，源代码以 MIT 许可证公开。
+
 ## 目录
 
 - [下载与安装](#-下载与安装)
@@ -43,6 +47,7 @@
 - [项目结构](#-项目结构)
 - [从源码构建](#-从源码构建)
 - [AI 声明与已知限制](#-ai-声明与已知限制)
+- [免费软件声明](#-免费软件声明)
 - [致谢与署名](#-致谢与署名)
 
 ## 下载与安装
@@ -61,6 +66,7 @@
 - **安装方式**：绿色单文件启动器，首次运行解压；不写入系统服务、不修改系统设置
 - **更新方式**：下载新版 `HomeworkCanvas-v1.2.0-win-x64.exe` 覆盖旧文件后运行；启动器会自动识别版本并更新运行组件，用户数据保留
 - **完全离线**：应用不包含联网功能，不需要注册或登录
+- **免费开源**：全部功能免费使用，无付费解锁、无订阅、无内购、无广告；源代码采用 MIT License 开源
 
 ## 界面预览
 
@@ -318,5 +324,11 @@ pwsh -ExecutionPolicy Bypass -File .\scripts\build-release.ps1
 本项目采用 **MIT License** 开源。你可以在遵守许可证的前提下自由使用、复制、修改、合并、发布、分发、再许可和销售本软件，完整条款见 [LICENSE](LICENSE)。
 
 版权声明：Copyright (c) 2026 Sakuramijichan。第三方依赖各自遵循其原始许可证。
+
+### 免费软件声明
+
+作业画板是**免费软件**，所有功能均可免费使用，不存在付费解锁、订阅、内购或功能限制。官方版本始终在本仓库的 Releases 页面免费提供；如果第三方渠道以本项目名义收费，请勿付款，并回到本仓库获取官方版本。
+
+本项目同时以 MIT License 开源。许可证允许任何人在遵守条款的前提下分发或销售副本，但官方发布永久免费。
 
 如果这个工具对你有帮助，欢迎给仓库一个 Star，或把它分享给需要的人。

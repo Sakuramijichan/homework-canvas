@@ -10,6 +10,7 @@ A Windows desktop app for teachers, parents, and students. Pick this week's subj
 
 [![Release](https://img.shields.io/badge/release-v1.2.0-22d3ee?style=flat-square)](https://github.com/Sakuramijichan/homework-canvas/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+![Free software](https://img.shields.io/badge/Free%20software-no%20paywall-22c55e?style=flat-square)
 [![Platform](https://img.shields.io/badge/Windows-10%201809%2B-0078D6?style=flat-square&logo=windows&logoColor=white)](#-requirements)
 [![.NET](https://img.shields.io/badge/.NET-8%20%2F%2010-512BD4?style=flat-square&logo=dotnet&logoColor=white)](#-tech-stack)
 [![Language](https://img.shields.io/badge/简体中文%20%2F%20English-switchable-34d399?style=flat-square)](#-chinese--english-switching)
@@ -25,6 +26,9 @@ A Windows desktop app for teachers, parents, and students. Pick this week's subj
 >
 > Requirements, interface design, code, testing, packaging, screenshots, and documentation were all produced by the AI coding agent **DeepSeek Harness**. No human wrote or edited code. AI-generated software can contain mistakes; review results before relying on them. See [AI statement and limitations](#-ai-statement-and-limitations).
 
+> [!NOTE]
+> **Homework Canvas is free and open-source software.** Every feature is free to use: no paywall, no in-app purchases, no ads, and no paid license or subscription. Official builds are always free, and the source code is released under the MIT License.
+
 ## Contents
 
 - [Download and install](#-download-and-install)
@@ -39,6 +43,7 @@ A Windows desktop app for teachers, parents, and students. Pick this week's subj
 - [Project structure](#-project-structure)
 - [Build from source](#-build-from-source)
 - [AI statement and limitations](#-ai-statement-and-limitations)
+- [Free software statement](#-free-software-statement)
 - [Credits](#-credits)
 
 ## Download and install
@@ -55,6 +60,7 @@ Download the latest Windows executable (asset name: `HomeworkCanvas-v1.2.0-win-x
 - **Type**: self-contained WinUI 3 / Windows App SDK desktop app with a NativeAOT single-file launcher
 - **Updates**: replace the old executable with a newer release asset; the launcher checks its payload version and updates the runtime while keeping user data
 - **Offline**: no sign-in, cloud, telemetry, or network calls
+- **Free and open source**: all features are free to use — no paid unlock, subscription, in-app purchases, or ads; the source is open under the MIT License
 
 ## Screenshots
 
@@ -284,5 +290,11 @@ When adding UI text, add the Chinese literal to the `En` dictionary or use `Loca
 This project is released under the **MIT License**. You are free to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, subject to the conditions in [LICENSE](LICENSE).
 
 Copyright (c) 2026 Sakuramijichan. Third-party dependencies remain under their own licenses.
+
+### Free software statement
+
+Homework Canvas is **free software**. All features are available at no cost, with no paid unlock, subscription, in-app purchase, or feature gating. Official builds are always offered free of charge on this repository's Releases page. If a third party is charging you for this project, do not pay — get the official build from this repository.
+
+The project is also open source under the MIT License. That license allows anyone to distribute or sell copies under its terms, but official releases remain permanently free.
 
 If this tool helps you, consider giving the repository a Star or sharing it with someone who needs it.
