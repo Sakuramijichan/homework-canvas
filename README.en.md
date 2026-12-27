@@ -42,9 +42,9 @@ A Windows desktop app for teachers, parents, and students. Pick this week's subj
 
 ## Download and install
 
-Download the latest Windows executable (`作业画板.exe`) from **[Releases](https://github.com/Sakuramijichan/homework-canvas/releases/latest)**.
+Download the latest Windows executable (asset name: `HomeworkCanvas-v1.2.0-win-x64.exe`) from **[Releases](https://github.com/Sakuramijichan/homework-canvas/releases/latest)**. You can run it as downloaded or rename it to `作业画板.exe`.
 
-1. Put `作业画板.exe` in any folder and double-click it.
+1. Put `HomeworkCanvas-v1.2.0-win-x64.exe` in any folder (optionally rename it to `作业画板.exe`) and double-click it.
 2. On first launch the launcher extracts its runtime to `%LOCALAPPDATA%\HomeworkCanvas\app` and shows a short preparation window. Later launches are faster.
 3. No .NET runtime or Windows App SDK installation is needed — the app is self-contained and x64.
 
@@ -52,7 +52,7 @@ Download the latest Windows executable (`作业画板.exe`) from **[Releases](ht
 
 - **Version**: v1.2.0 — adds a live 简体中文 / English language switch
 - **Type**: self-contained WinUI 3 / Windows App SDK desktop app with a NativeAOT single-file launcher
-- **Updates**: replace the old `作业画板.exe` with a newer one; the launcher checks its payload version and updates the runtime while keeping user data
+- **Updates**: replace the old executable with a newer release asset; the launcher checks its payload version and updates the runtime while keeping user data
 - **Offline**: no sign-in, cloud, telemetry, or network calls
 
 ## Screenshots
@@ -271,7 +271,6 @@ When adding UI text, add the Chinese literal to the `En` dictionary or use `Loca
 
 ## Credits
 
-- **Maker**: 明天依旧美好ya
 - **智教联盟 (AI Education Alliance)**: @Sakuramiji
 - **Development tool**: DeepSeek Harness (AI coding agent)
 - **Open-source components**: [Windows App SDK](https://github.com/microsoft/WindowsAppSDK), [WinUI 3](https://github.com/microsoft/microsoft-ui-xaml), [SkiaSharp](https://github.com/mono/SkiaSharp), [.NET](https://github.com/dotnet/runtime)

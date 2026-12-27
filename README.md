@@ -46,9 +46,9 @@
 
 ## 下载与安装
 
-前往 **[Releases](https://github.com/Sakuramijichan/homework-canvas/releases/latest)** 下载最新版 Windows 可执行文件（`作业画板.exe`）。
+前往 **[Releases](https://github.com/Sakuramijichan/homework-canvas/releases/latest)** 下载最新版 Windows 可执行文件（文件名：`HomeworkCanvas-v1.2.0-win-x64.exe`；下载后可直接运行，也可以重命名为 `作业画板.exe`）。
 
-1. 把下载的 `作业画板.exe` 放到任意文件夹，双击运行。
+1. 把下载的 `HomeworkCanvas-v1.2.0-win-x64.exe` 放到任意文件夹（可重命名为 `作业画板.exe`），双击运行。
 2. 首次启动会在 `%LOCALAPPDATA%\HomeworkCanvas\app` 解压运行组件，并显示准备进度；之后再启动会更快。
 3. 无需安装 .NET 运行时或 Windows App SDK，应用是自包含的；启动器与主程序均为 x64。
 
@@ -58,7 +58,7 @@
 - **当前版本**：v1.2.0（新增 简体中文 / English 界面切换）
 - **应用类型**：Windows 桌面应用（WinUI 3 / Windows App SDK 自包含）
 - **安装方式**：绿色单文件启动器，首次运行解压；不写入系统服务、不修改系统设置
-- **更新方式**：下载新版 `作业画板.exe` 覆盖旧文件后运行；启动器会自动识别版本并更新运行组件，用户数据保留
+- **更新方式**：下载新版 `HomeworkCanvas-v1.2.0-win-x64.exe` 覆盖旧文件后运行；启动器会自动识别版本并更新运行组件，用户数据保留
 - **完全离线**：应用不包含联网功能，不需要注册或登录
 
 ## 界面预览
@@ -305,7 +305,6 @@ pwsh -ExecutionPolicy Bypass -File .\scripts\build-release.ps1
 
 ## 致谢与署名
 
-- **制作人**：明天依旧美好ya
 - **智教联盟**：@Sakuramiji
 - **开发工具**：DeepSeek Harness（AI 编程智能体）
 - **开源组件**：[Windows App SDK](https://github.com/microsoft/WindowsAppSDK)、[WinUI 3](https://github.com/microsoft/microsoft-ui-xaml)、[SkiaSharp](https://github.com/mono/SkiaSharp)、[.NET](https://github.com/dotnet/runtime)
